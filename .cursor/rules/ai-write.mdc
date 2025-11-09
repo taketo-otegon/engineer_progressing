@@ -1,0 +1,35 @@
+---
+alwaysApply: true
+---
+
+## GitHub CLIで日本語を使用する際の注意点
+
+GitHub CLI（`gh`）でIssueやPRを作成する際、日本語のタイトルや本文を使用する場合は以下の点に注意すること：
+
+### 推奨方法
+
+1. **タイトルもMarkdownファイルから読み込む**
+   - PowerShellで日本語のタイトルを直接コマンドライン引数として渡すと文字化けする可能性がある
+   - Markdownファイルの最初の行（`# タイトル`）からタイトルを取得する方法を使用する
+
+2. **UTF-8エンコーディングを設定する**
+   ```powershell
+   $OutputEncoding = [System.Text.Encoding]::UTF8
+   [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+   $title = (Get-Content issue-template.md -Encoding UTF8 -First 1) -replace '^#\s+', ''
+   gh issue create --title $title --body-file issue-template.md
+   ```
+
+3. **作成後に必ずブラウザで確認する**
+   - ターミナル上で文字化けしていても、GitHub上では正しく表示されている場合がある
+   - `gh issue view <番号> --web` でブラウザで確認する
+
+### 避けるべき方法
+
+- 日本語のタイトルを直接`--title`オプションに渡す（文字化けの原因になる）
+- エンコーディング設定なしで日本語を含むファイルを読み込む
+
+### 代替案
+
+- 英語のタイトルを使用する（最も確実）
+- Markdownファイルは必ずUTF-8で保存する
