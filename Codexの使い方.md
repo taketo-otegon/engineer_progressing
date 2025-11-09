@@ -1,9 +1,4 @@
-tags:
-  - codex
-  - how-to
-  - prompts
-  - workflow
----
+
 
 # Codexの使い方（短く効く依頼のコツ）
 

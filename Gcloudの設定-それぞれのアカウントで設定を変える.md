@@ -1,9 +1,4 @@
----
-tags:
-  - gcloud
-  - configuration
-  - multi-account
----
+
 
 # Gcloud の設定をアカウントごとに分ける（configuration 活用）
 
