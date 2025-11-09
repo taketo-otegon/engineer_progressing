@@ -1,0 +1,13 @@
+{
+  "markdown.updateLinksOnFileMove.enabled": "always",
+  "markdown.updateLinksOnFileMove.include": [
+    "**/*.md",
+    "**/*.png",
+    "**/*.jpg",
+    "**/*.svg"
+  ],
+  "[markdown]": {
+    "editor.formatOnSave": true,
+    "editor.formatOnPaste": true,
+  }
+}
