@@ -1,38 +1,46 @@
 ---
-alwaysApply: true
+alwaysApply: false
 ---
+## コミットメッセージの書き方
 
-## GitHub CLIで日本語を使用する際の注意点
+コミットメッセージは以下の形式に統一すること。
 
-GitHub CLI（`gh`）でIssueやPRを作成する際、日本語のタイトルや本文を使用する場合は以下の点に注意すること：
+### 基本形式
 
-### 推奨方法
+```
+<タイプ>: <説明> #<Issue番号>
+```
 
-1. **タイトルもMarkdownファイルから読み込む**
-   - PowerShellで日本語のタイトルを直接コマンドライン引数として渡すと文字化けする可能性がある
-   - Markdownファイルの最初の行（`# タイトル`）からタイトルを取得する方法を使用する
+### タイプ一覧
 
-2. **UTF-8エンコーディングを設定する**
-   ```powershell
-   $OutputEncoding = [System.Text.Encoding]::UTF8
-   [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-   $title = (Get-Content issue-template.md -Encoding UTF8 -First 1) -replace '^#\s+', ''
-   gh issue create --title $title --body-file issue-template.md
-   ```
+- **Add**: 新しいナレッジやファイルの追加
+- **Update**: 既存ナレッジやファイルの更新
+- **Fix**: 間違いやバグの修正
+- **Refactor**: 構成や構造の変更
+- **Delete**: ファイルやセクションの削除
 
-3. **作成後に必ずブラウザで確認する**
-   - ターミナル上で文字化けしていても、GitHub上では正しく表示されている場合がある
-   - `gh issue view <番号> --web` でブラウザで確認する
+### 例
 
-### 避けるべき方法
+```bash
+# 新しいナレッジの追加
+git commit -m "Add: CursorのAIが使うTerminalを変更する方法 #12"
 
-- 日本語のタイトルを直接`--title`オプションに渡す（文字化けの原因になる）
-- エンコーディング設定なしで日本語を含むファイルを読み込む
+# 既存ナレッジの更新
+git commit -m "Update: GitHub CLIの使い方に文字化け対策を追加 #6"
 
-### 代替案
+# 間違いの修正
+git commit -m "Fix: コミットメッセージの文字化けを修正"
 
-- 英語のタイトルを使用する（最も確実）
-- Markdownファイルは必ずUTF-8で保存する
+# 構成の変更
+git commit -m "Refactor: Issueファイルの構成を整理"
+```
+
+### 注意点
+
+- Issue番号がある場合は必ず含める（`#<番号>`の形式）
+- 日本語を使用する場合は、Git Bashを使用すること（文字化けを防ぐ）
+- 1つのコミットには1つの変更内容を含める
+- タイプと説明の間はコロン（`:`）とスペースで区切る
 
 ## Issue作成時のリンク形式
 
