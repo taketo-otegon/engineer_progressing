@@ -18,3 +18,9 @@ Githubの草を継続的にはやしていることを外に出すために以�
   - コマンドラインからGitHub操作
   - MarkdownファイルからIssue/PRを作成
   - 日本語使用時の文字化け対策
+
+
+## トラブルシューティング
+- [CursorのAIが使うTerminalを変更する方法](../knowledge/cursorのAIが使うTerminalを変更する方法.md)
+  - 日本語のコミットメッセージが文字化けする問題の解決方法
+  - Git BashやPowerShellの設定方法

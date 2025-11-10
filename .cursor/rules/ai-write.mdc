@@ -33,3 +33,19 @@ GitHub CLI（`gh`）でIssueやPRを作成する際、日本語のタイトル�
 
 - 英語のタイトルを使用する（最も確実）
 - Markdownファイルは必ずUTF-8で保存する
+
+## Issue作成時のリンク形式
+
+Issueを作成する際、knowledgeフォルダやその他のファイルへのリンクは、相対パスではなくGitHubの絶対パスを使用すること。
+
+**正しい形式：**
+```markdown
+- [ファイル名](https://github.com/taketo-otegon/engineer_progressing/blob/main/knowledge/ファイル名.md)
+```
+
+**間違った形式：**
+```markdown
+- [ファイル名](../knowledge/ファイル名.md)  ← これはIssueでは動作しない
+```
+
+knowledgeフォルダへのリンクは必ず `/blob/main/knowledge/` を含めること。
