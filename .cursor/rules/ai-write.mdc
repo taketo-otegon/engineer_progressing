@@ -1,0 +1,59 @@
+---
+alwaysApply: false
+---
+## コミットメッセージの書き方
+
+コミットメッセージは以下の形式に統一すること。
+
+### 基本形式
+
+```
+<タイプ>: <説明> #<Issue番号>
+```
+
+### タイプ一覧
+
+- **Add**: 新しいナレッジやファイルの追加
+- **Update**: 既存ナレッジやファイルの更新
+- **Fix**: 間違いやバグの修正
+- **Refactor**: 構成や構造の変更
+- **Delete**: ファイルやセクションの削除
+
+### 例
+
+```bash
+# 新しいナレッジの追加
+git commit -m "Add: CursorのAIが使うTerminalを変更する方法 #12"
+
+# 既存ナレッジの更新
+git commit -m "Update: GitHub CLIの使い方に文字化け対策を追加 #6"
+
+# 間違いの修正
+git commit -m "Fix: コミットメッセージの文字化けを修正"
+
+# 構成の変更
+git commit -m "Refactor: Issueファイルの構成を整理"
+```
+
+### 注意点
+
+- Issue番号がある場合は必ず含める（`#<番号>`の形式）
+- 日本語を使用する場合は、Git Bashを使用すること（文字化けを防ぐ）
+- 1つのコミットには1つの変更内容を含める
+- タイプと説明の間はコロン（`:`）とスペースで区切る
+
+## Issue作成時のリンク形式
+
+Issueを作成する際、knowledgeフォルダやその他のファイルへのリンクは、相対パスではなくGitHubの絶対パスを使用すること。
+
+**正しい形式：**
+```markdown
+- [ファイル名](https://github.com/taketo-otegon/engineer_progressing/blob/main/knowledge/ファイル名.md)
+```
+
+**間違った形式：**
+```markdown
+- [ファイル名](../knowledge/ファイル名.md)  ← これはIssueでは動作しない
+```
+
+knowledgeフォルダへのリンクは必ず `/blob/main/knowledge/` を含めること。
