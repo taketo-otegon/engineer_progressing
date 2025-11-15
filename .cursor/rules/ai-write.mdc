@@ -3,7 +3,7 @@ alwaysApply: false
 ---
 ## コミットメッセージの書き方
 
-コミットメッセージは以下の形式に統一すること。
+コミットメッセージは以下の形式に統一すること。英語で記入すること。
 
 ### 基本形式
 
@@ -23,16 +23,16 @@ alwaysApply: false
 
 ```bash
 # 新しいナレッジの追加
-git commit -m "Add: CursorのAIが使うTerminalを変更する方法 #12"
+git commit -m "Add: How to change terminal used by Cursor AI #12"
 
 # 既存ナレッジの更新
-git commit -m "Update: GitHub CLIの使い方に文字化け対策を追加 #6"
+git commit -m "Update: Add character encoding workaround to GitHub CLI usage #6"
 
 # 間違いの修正
-git commit -m "Fix: コミットメッセージの文字化けを修正"
+git commit -m "Fix: Correct character encoding in commit messages"
 
 # 構成の変更
-git commit -m "Refactor: Issueファイルの構成を整理"
+git commit -m "Refactor: Reorganize issue file structure"
 ```
 
 ### 注意点
@@ -57,3 +57,52 @@ Issueを作成する際、knowledgeフォルダやその他のファイルへの
 ```
 
 knowledgeフォルダへのリンクは必ず `/blob/main/knowledge/` を含めること。
+
+## Pull RequestとIssueの作成ルール
+
+### 基本方針
+
+- **タイトル**: 英語で記入すること
+- **本文**: 日本語で記入すること
+
+### Pull Request (PR)
+
+PRを作成する際は、以下の点に注意すること：
+
+- タイトルは英語で記入
+- 本文は日本語で記入
+- 関連するIssueがある場合は、本文の冒頭に「## 関連Issue」セクションを追加し、`Closes #<Issue番号>`の形式で記入
+- `PRs/`フォルダにMarkdownファイルとして保存（gitignoreされているため、ローカルのみ）
+
+**例：**
+```markdown
+# Create TIL with Markdown
+
+## 関連Issue
+
+Closes #9
+
+## 概要
+
+MarkdownでTILを作成する際の気づきと課題をまとめました。
+...
+```
+
+### Issue
+
+Issueを作成する際は、以下の点に注意すること：
+
+- タイトルは英語で記入
+- 本文は日本語で記入
+- `issues/`フォルダにMarkdownファイルとして保存（gitignoreされているため、ローカルのみ）
+- ファイルへのリンクはGitHubの絶対パスを使用（上記「Issue作成時のリンク形式」を参照）
+
+**例：**
+```markdown
+# Create TIL with Markdown
+
+## 目的
+
+TILをcursor × markdownとして書いてみたい。
+...
+```
