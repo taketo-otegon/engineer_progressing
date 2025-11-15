@@ -1,16 +1,16 @@
-DTOについて、初心者の方にもわかりやすく説明しますね！
+ドメイン駆動設計で使う DTO について、初心者の方にもわかりやすく説明しますね！
 
 ## DTO（Data Transfer Object）とは？
 
 **DTO = データを運ぶための入れ物**
 
-DTOは「Data Transfer Object」の略で、**レイヤー間やシステム間でデータを受け渡すための専用のオブジェクト**です。
+DTO は「Data Transfer Object」の略で、**レイヤー間やシステム間でデータを受け渡すための専用のオブジェクト**です。
 
-## なぜDTOが必要なのか？
+## なぜ DTO が必要なのか？
 
 ### 問題：ドメインモデルをそのまま外部に返すと...
 
-このコードでDTOを使わない場合を考えてみましょう：
+このコードで DTO を使わない場合を考えてみましょう：
 
 ```typescript
 // ❌ DTOなしの場合
@@ -21,9 +21,9 @@ async execute(command: CreateTodoCommand): Promise<TodoItem> {
 }
 ```
 
-これには**3つの大きな問題**があります：
+これには**3 つの大きな問題**があります：
 
-### 問題1: 内部構造が外部に漏れる 🔓
+### 問題 1: 内部構造が外部に漏れる 🔓
 
 ```11:17:todolist-practice-01/src/domain/todo.ts
 export class TodoTitle {
@@ -36,13 +36,14 @@ export class TodoTitle {
 ```
 
 ドメインモデルには：
+
 - プライベートフィールド（`_title`, `_status`）
 - ビジネスロジック（`complete()`, `rename()`）
 - バリデーション
 
-これらを**外部（API、UIなど）に公開したくない**のです。
+これらを**外部（API、UI など）に公開したくない**のです。
 
-### 問題2: JSON化できない 📦
+### 問題 2: JSON 化できない 📦
 
 ```typescript
 // ドメインモデルをJSONにすると...
@@ -52,11 +53,11 @@ console.log(JSON.stringify(todo));
 // ↑ 変な形になる！メソッドは消える！
 ```
 
-### 問題3: 外部の都合に左右される 🎭
+### 問題 3: 外部の都合に左右される 🎭
 
 API で `createdAt` を `"created_at"` という名前にしたい場合、ドメインモデルを変更しなければならなくなります。これは**ドメインの純粋性を損なう**ことになります。
 
-## DTOの役割（具体例で理解）
+## DTO の役割（具体例で理解）
 
 ```3:17:todolist-practice-01/src/application/usecases/TodoDTO.ts
 export type TodoDTO = {
@@ -76,22 +77,24 @@ export const toTodoDTO = (todo: TodoItem): TodoDTO => ({
 });
 ```
 
-### DTOがやっていること：
+### DTO がやっていること：
 
 1. **値オブジェクトを展開**
-   - `todo.id` (TodoIdオブジェクト) → `todo.id.value` (文字列)
-   - `todo._title` (TodoTitleオブジェクト) → `todo.title` (文字列)
 
-2. **Dateオブジェクトを文字列に変換**
-   - `createdAt: Date` → `createdAt: string` (ISO形式)
-   - JSON化できる形式に
+   - `todo.id` (TodoId オブジェクト) → `todo.id.value` (文字列)
+   - `todo._title` (TodoTitle オブジェクト) → `todo.title` (文字列)
+
+2. **Date オブジェクトを文字列に変換**
+
+   - `createdAt: Date` → `createdAt: string` (ISO 形式)
+   - JSON 化できる形式に
 
 3. **必要な情報だけを公開**
    - メソッド（`complete()`, `rename()`）は含まれない
    - プライベートフィールドは含まれない
    - **純粋なデータだけ**
 
-## 図解：DTOの流れ
+## 図解：DTO の流れ
 
 ```
 ┌─────────────────────────────────────────────────────┐
@@ -134,18 +137,18 @@ export const toTodoDTO = (todo: TodoItem): TodoDTO => ({
 └─────────────────────────────────────────────────────┘
 ```
 
-## 実践例：APIレスポンスとして使う
+## 実践例：API レスポンスとして使う
 
 ```typescript
 // Express.jsの例
 app.post('/api/todos', async (req, res) => {
   const createTodo = new CreateTodoUseCase({ ... });
-  
+
   // DTOが返ってくる
-  const todoDTO = await createTodo.execute({ 
-    title: req.body.title 
+  const todoDTO = await createTodo.execute({
+    title: req.body.title
   });
-  
+
   // そのままJSONレスポンスにできる！
   res.json(todoDTO);
   // {
@@ -157,19 +160,21 @@ app.post('/api/todos', async (req, res) => {
 });
 ```
 
-## まとめ：DTOの3つの重要な役割
+## まとめ：DTO の 3 つの重要な役割
 
 1. **🛡️ カプセル化の保護**
+
    - ドメインモデルの内部構造を隠す
    - ビジネスロジックを外部から守る
 
 2. **📦 データ形式の変換**
+
    - オブジェクト → プリミティブ型
    - Date → 文字列
-   - JSON化可能な形式に
+   - JSON 化可能な形式に
 
 3. **🔌 レイヤー間の境界**
    - アプリケーション層と外部（UI/API）の間の契約
    - ドメインモデルの変更が外部に影響しない
 
-**簡単に言うと**：DTOは「家の中の複雑な構造（ドメインモデル）」を「外の人が理解しやすい形（シンプルなJSON）」に変換する**翻訳者**のような役割です！
+**簡単に言うと**：DTO は「家の中の複雑な構造（ドメインモデル）」を「外の人が理解しやすい形（シンプルな JSON）」に変換する**翻訳者**のような役割です！
